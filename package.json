@@ -1,0 +1,33 @@
+{
+  "name": "@pipeworx/mcp-nasa-oceancolor",
+  "version": "0.1.0",
+  "description": "NASA OB.DAAC Level-3 mapped ocean-colour values (fleet #5381 item 4): chlorophyll-a, sea surface temperature and the diffuse attenuation coefficient Kd(490) from MODIS-Aqua, VIIRS (Suomi NPP) and PACE OCI, as daily, 8-day and monthly composites, read at one latitude and longitude.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./tools.json": "./tools.json",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "mcp-nasa-oceancolor": "bin/cli.js"
+  },
+  "files": ["bin/", "lib/", "tools.json", "server.json"],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["mcp", "mcp-server", "model-context-protocol", "pipeworx", "nasa-oceancolor"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pipeworx-io/mcp-nasa-oceancolor.git"
+  },
+  "mcpName": "io.github.pipeworx-io/nasa-oceancolor",
+  "pipeworx": {
+    "mode": "gateway",
+    "slug": "nasa-oceancolor",
+    "gatewaySlug": "nasa-oceancolor",
+    "sourceHash": "v1-053a6e44759a61fe0a60033b96c7df81711d530bae2bd229fefe1ab976a03ce1",
+    "sourceCommit": "9c1967553742484d141b1aa8654d86ae01011855"
+  }
+}

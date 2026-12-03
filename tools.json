@@ -1,0 +1,69 @@
+[
+  {
+    "name": "oceancolor_point_value",
+    "description": "ANSWERS \"what was the chlorophyll / sea surface temperature / water clarity (Kd490) at <lat,lon> on <date>\" from NASA satellite ocean-colour composites. Returns the value of one product in the 4 km grid cell containing a latitude and longitude, for a day, the 8-day composite or the calendar-month composite that contains the date. Sensors: MODIS-Aqua, VIIRS (Suomi NPP), PACE OCI. Products: chlorophyll-a (mg m^-3), sea surface temperature (degree C), Kd_490 (m^-1). The response carries units, sensor, granule id, dataset version, the grid cell actually read and fetch time. A pixel with no valid retrieval (land, cloud, sea ice, glint or quality screening) returns value null with the reason and cell_read true; a date with no published composite returns an empty answer naming that. Different from point climate lookups: this is the satellite-observed ocean surface, not a model. Call oceancolor_products for the sensor and product ids and coverage dates.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "product": {
+          "type": "string",
+          "enum": [
+            "chlor_a",
+            "sst",
+            "kd490"
+          ],
+          "description": "chlor_a (chlorophyll-a), sst (sea surface temperature) or kd490 (diffuse attenuation at 490 nm)"
+        },
+        "latitude": {
+          "type": "number",
+          "description": "Latitude in degrees, -90 to 90"
+        },
+        "longitude": {
+          "type": "number",
+          "description": "Longitude in degrees, -180 to 180 (east positive)"
+        },
+        "date": {
+          "type": "string",
+          "description": "Date, YYYY-MM-DD (UTC). For 8day and month the composite containing this date is read."
+        },
+        "period": {
+          "type": "string",
+          "enum": [
+            "day",
+            "8day",
+            "month"
+          ],
+          "description": "Composite period. Default \"day\"."
+        },
+        "sensor": {
+          "type": "string",
+          "enum": [
+            "modis_aqua",
+            "viirs_snpp",
+            "pace_oci"
+          ],
+          "description": "Default \"modis_aqua\". pace_oci supports chlor_a only."
+        }
+      },
+      "required": [
+        "product",
+        "latitude",
+        "longitude",
+        "date"
+      ]
+    }
+  },
+  {
+    "name": "oceancolor_products",
+    "description": "ANSWERS \"which ocean-colour sensors, products, resolutions and dates can I read from NASA OB.DAAC\". Lists the sensors (MODIS-Aqua, VIIRS Suomi NPP, PACE OCI) and products (chlorophyll-a, sea surface temperature, Kd_490) accepted by oceancolor_point_value, with units, grid resolution, composite periods, the first date each sensor covers, and the catalogue collection id. Takes no key. Optional `query` filters by words in the product or sensor id or title.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Optional words to filter on, e.g. \"chlorophyll\", \"pace\", \"sst\""
+        }
+      }
+    }
+  }
+]
